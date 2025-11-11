@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { CategorySection } from './components/CategorySection';
 import { StatCard } from './components/StatCard';
@@ -7,6 +7,7 @@ import './App.css';
 
 const App: React.FC = () => {
   const [tasks, setTasks] = useLocalStorage<Task[]>('tasktrack-tasks', []);
+  const [theme, setTheme] = useLocalStorage<'light' | 'dark'>('tasktrack-theme', 'light');
   const [filterCategory, setFilterCategory] = useState<Category | 'all'>('all');
   const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
   
@@ -16,6 +17,15 @@ const App: React.FC = () => {
     category: 'work',
     priority: 'medium'
   });
+
+  // Apply theme to document
+  useEffect(() => {
+    document.documentElement.setAttribute('data-color-scheme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -88,7 +98,14 @@ const App: React.FC = () => {
   return (
     <div className="app-container">
       <div className="header">
-        <h1>📋 TaskTrack</h1>
+        <h1>TaskTrack</h1>
+        <button 
+          onClick={toggleTheme}
+          className="theme-toggle"
+          title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+        >
+          {theme === 'light' ? '🌙' : '☀️'}
+        </button>
       </div>
       
       <div className="stats-bar">
@@ -153,7 +170,7 @@ const App: React.FC = () => {
             </div>
           </div>
           <button type="submit" className="btn btn-primary">
-             Add Task
+            Add Task
           </button>
         </form>
       </div>

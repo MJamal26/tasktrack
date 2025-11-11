@@ -2,7 +2,8 @@
   "name": "tasktrack",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://github.com/MJamal26/tasktrack.git",
+  "homepage": "https://mjamal26.github.io/tasktrack",
+
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
